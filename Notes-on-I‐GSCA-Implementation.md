@@ -13,7 +13,9 @@ These `.csv` files were formatted for comparison using `cSEM::get_lavaan_table_i
 
 The `.RData` for comparing between GSCAPro and `csem::igsca()` are found in `tests/data/igsca_gscapro.RData/`
 
-## Matlab: `igsca_sim.m`
+## Matlab: `igsca_sim_test.m`
+
+`igsca_sim_test.m` is a modified version of the original `igsca_sim.m` sent by Dr. Hwang. The modifications were made to facilitate the repeated execution of the exemplary model.
 
 The `.csv` files for the input to igsca_sim.m are stored in `tests/comparisons/igsca_translation/matlab_in`.
 
