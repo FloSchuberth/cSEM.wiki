@@ -42,7 +42,7 @@ _gsca_inione()_`"]
 
 ### Alternating Least Squares Algorithm
 
-- Weights are done in one function **Note: This flowchart is probably wrong--it's not that weights are updated before loadings. It's some other temporary variable....**
+- Weights are done in one function
 - Loadings are done in a `for` loop sequentially for each construct variable
 
 ```mermaid
@@ -51,21 +51,22 @@ flowchart TD
     ChangeEps["`Evaluate if both are true:
 (1) The sum of the absolute changes in the parameter estimates since the last iterations is more than _ceps_
 (2) If the number of elapsed iterations is less than or equal to _itmax_`"]
-    Weights["`Update Weights using 
+    pseudoWeights["`Create pseudo-weights **X** and **WW** using 
 _update_X_weights()_`"]
-    Loadings1["`Update c of each construct variable in a _for_ loop using either:
-(A) update_composite_LV()
-(B) update_factor_LV()`"] 
-    Loadings2["`Update C, B, D, uniqueD, list of parameter estimates and U using
+    ConstructUpdate["`Using a _for_ loop that iterates through each construct variable use:
+(A) update_composite_LV() to update **W**, **Gamma** and **V** using **X**
+(B) update_factor_LV() to update **W**, **Gamma** and **V** using **WW**
+`"] 
+    LoadingsFactors["`Update **C**, **B**, **D**, **uniqueD**, list of parameter estimates and **U** using
 _update_C_B_D()_`"]
     Exit[(Exit)]
 
 
-    Start --> ChangeEps -->|TRUE|Weights --> Loadings1 --> Loadings2 -->  
+    Start --> ChangeEps -->|TRUE|pseudoWeights --> ConstructUpdate --> LoadingsFactors --> ChangeEps
     ChangeEps -- FALSE ----> Exit
 ```
 
-* `c` is a vector of `C` and is the loadings of each construct variable onto its indicators
+* `X` and `WW` is what I call 'pseudo-weights' because they are not actually weights, but they're used to estimate the weights of used to compute the construct scores from the indicators, depending on whether the indicator corresponds to a composite variable (`X`) or latent factor (`WW`)
 * `D` is the matrix of error terms associated with each latent variable onto its indicators (Technically `Du` is.)
 * `V` includes `s`, which includes `Du` (meaning, `DU`)
 
