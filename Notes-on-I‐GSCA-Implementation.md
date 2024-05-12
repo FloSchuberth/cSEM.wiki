@@ -4,7 +4,7 @@ These are developer notes on how I-GSCA is implemented in the cSEM notes. It is 
 
 ## Flow Chart
 
-At a high level:
+At a high level and omitting both (1) some mathematical details and (2) accessory steps to prepare data for computation:
 
 ```mermaid
 flowchart TD
@@ -17,7 +17,8 @@ _prepare_for_ALS()_`"]
     D["`Alternating Least Squares Algorithm`"] 
     E["`Flip the signs of the **C**, **B** and **Gamma** using 
 _flip_signs_ind_domi()_`"]
-    A --> B --> C --> D --> E
+    Exit[(Exit)]
+    A --> B --> C --> D --> E --> Exit
 ```
 * **C** stands for loadings matrix
 * **B** stands for structural-coefficients matrix
@@ -27,7 +28,17 @@ _flip_signs_ind_domi()_`"]
 
 ```mermaid
 flowchart TD
+    init["`Provides initial estimates of W, C and B using **GSCA** as implemented in
+_gsca_inione()_`"]
+    init2["`Initialize:
+(1) **V**
+(2) **Z** as standardized indicators matrix
+(3) **Gamma** as matrix multiplication of **Z** and **W**
+(4) **Du** through SVD`"]
+    Exit[(Exit)]
+    init --> init2 --> Exit
 ```
+* **DU** corresponds to the uniqueness terms. (U is capitalized because lower-case `u` corresponds to SVD output and not the error/uniqueness terms we are interested in.)  
 
 ### Alternating Least Squares Algorithm
 
