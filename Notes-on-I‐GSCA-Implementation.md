@@ -67,11 +67,7 @@ _update_C_B_D()_`"]
 
 * **c** is a vector of **C** and is the loadings of each construct variable onto its indicators
 * **D** is the matrix of error terms associated with each latent variable onto its indicators (Technically `Du` is.)
-
-* **V** ? I'm pretty sure these are temporary variables
-* **Gamma** ?
-* **theta** ?
-* **Xj** ?
+* **V** includes `s`, which includes `Du` (meaning, `DU`)
 
 
 # Comparisons with Other Implementations
