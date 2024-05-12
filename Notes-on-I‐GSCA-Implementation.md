@@ -1,5 +1,15 @@
 These are developer notes on how I-GSCA is implemented in the cSEM notes. It is intended to serve as both a refresher and reference to cSEM developers. 
 
+# Implementation of `cSEM::igsca()`
+
+## Flow Chart
+
+```mermaid
+flowchart TD
+    A["`Prepare Data using _cSEM::extract_parseModel_`"]
+    B["`Initiate igsca using _cSEM::igsca()_`"]
+    A --> B
+```
 
 # Comparisons with Other Implementations
 
