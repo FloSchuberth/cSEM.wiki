@@ -49,7 +49,7 @@ _gsca_inione()_`"]
 flowchart TD
 
     ChangeEps["`Evaluate if both are true:
-(1) The sum of the absolute changes in the parameter estimates is more than _ceps_
+(1) The sum of the absolute changes in the parameter estimates since the last iterations is more than _ceps_
 (2) If the number of elapsed iterations is less than or equal to _itmax_`"]
     Weights["`Update Weights using 
 _update_X_weights()_`"]
