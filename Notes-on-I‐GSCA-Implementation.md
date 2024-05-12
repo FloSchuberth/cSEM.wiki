@@ -62,7 +62,7 @@ _update_C_B_D()_`"]
 
 
     Start --> ChangeEps -->|TRUE|Weights --> Loadings1 --> Loadings2 -->  
-    ChangeEps -->|FALSE|Exit
+    ChangeEps -- FALSE ----> Exit
 ```
 
 * **c** is a vector of **C** and is the loadings of each construct variable onto its indicators
