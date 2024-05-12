@@ -34,7 +34,7 @@ _gsca_inione()_`"]
 (1) **V**
 (2) **Z** as standardized indicators matrix
 (3) **Gamma** as matrix multiplication of **Z** and **W**
-(4) **Du** through SVD`"]
+(4) **DU** through SVD`"]
     Exit[(Exit)]
     init --> init2 --> Exit
 ```
