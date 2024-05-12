@@ -42,8 +42,7 @@ _gsca_inione()_`"]
 
 ### Alternating Least Squares Algorithm
 
-- Weights are done in one function
-Note: This flowchart is probably wrong--it's not that weights are updated before loadings. It's some other temporary variable....
+- Weights are done in one function **Note: This flowchart is probably wrong--it's not that weights are updated before loadings. It's some other temporary variable....**
 - Loadings are done in a `for` loop sequentially for each construct variable
 
 ```mermaid
