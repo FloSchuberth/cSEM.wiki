@@ -69,6 +69,15 @@ _update_C_B_D()_`"]
 * `D` is the matrix of error terms associated with each latent variable onto its indicators (Technically `Du` is.)
 * `V` includes `s`, which includes `Du` (meaning, `DU`)
 
+## Current Limitations
+
+### Suspected
+
+* Unable to have cross-loadings between one indicator and multiple construct variables
+* Construct variables and indicators cannot be regressed onto each other in the structural model (outside of the measurement model)
+
+
+### Confirmed
 
 # Comparisons with Other Implementations
 
