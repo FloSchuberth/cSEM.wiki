@@ -4,12 +4,64 @@ These are developer notes on how I-GSCA is implemented in the cSEM notes. It is 
 
 ## Flow Chart
 
+At a high level:
+
 ```mermaid
 flowchart TD
-    A["`Prepare Data using _cSEM::extract_parseModel_`"]
-    B["`Initiate igsca using _cSEM::igsca()_`"]
-    A --> B
+    A["`Prepare data using 
+_cSEM::extract_parseModel()_`"]
+    B["`Run igsca using 
+_cSEM::igsca()_`"]
+    C["`Prepare for ALS algorithm using 
+_prepare_for_ALS()_`"] 
+    D["`Alternating Least Squares Algorithm`"] 
+    E["`Flip the signs of the **C**, **B** and **Gamma** using 
+_flip_signs_ind_domi()_`"]
+    A --> B --> C --> D --> E
 ```
+* **C** stands for loadings matrix
+* **B** stands for structural-coefficients matrix
+* **Gamma** stands for ???
+
+### `prepare_for_ALS()`
+
+```mermaid
+flowchart TD
+```
+
+### Alternating Least Squares Algorithm
+
+- Weights are done in one function
+- Loadings are done in a `for` loop sequentially for each construct variable
+
+```mermaid
+flowchart TD
+
+    ChangeEps["`Evaluate if both are true:
+(1) The sum of the absolute changes in the parameter estimates is more than _ceps_
+(2) If the number of elapsed iterations is less than or equal to _itmax_`"]
+    Weights["`Update Weights using 
+_update_X_weights()_`"]
+    Loadings1["`Update c of each construct variable in a _for_ loop using either:
+(A) update_composite_LV()
+(B) update_factor_LV()`"] 
+    Loadings2["`Update C, B, D, uniqueD, list of parameter estimates and U using
+_update_C_B_D()_`"]
+    Exit[(Exit)]
+
+
+    Start --> ChangeEps -->|TRUE|Weights --> Loadings1 --> Loadings2 -->  
+    ChangeEps -->|FALSE|Exit
+```
+
+* **c** is a vector of **C** and is the loadings of each construct variable onto its indicators
+* **D** is the matrix of error terms associated with each latent variable onto its indicators (Technically `Du` is.)
+
+* **V** ? I'm pretty sure these are temporary variables
+* **Gamma** ?
+* **theta** ?
+* **Xj** ?
+
 
 # Comparisons with Other Implementations
 
@@ -32,3 +84,11 @@ The `.csv` files for the input to igsca_sim.m are stored in `tests/comparisons/i
 The output of `igsca_sim.m` was transformed into a table of results (probably-THIS NEEDS TO BE DOUBLE CHECKED) through `cSEM::get_lavaan_table_igsca_matrix()`
 
 The `.RData` for comparing between GSCAPro and `csem::igsca()` are found in `tests/data/igsca_matlab.RData/`
+
+## Terminological Differences
+
+Here, we adopt the terminology that:
+
+- Latent variables, common factors, factors, latent common factors are all the same concept
+- Component variables, composite variables, weighted sum scores are all the same concept
+- Latent and component variables are sub-sets of the more general class of construct variables.
