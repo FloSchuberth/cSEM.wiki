@@ -20,9 +20,9 @@ _flip_signs_ind_domi()_`"]
     Exit[(Exit)]
     A --> B --> C --> D --> E --> Exit
 ```
-* **C** stands for loadings matrix
-* **B** stands for structural-coefficients matrix
-* **Gamma** stands for the construct scores (i.e., factor scores and composite scores), as computed from the matrix multiplication of the indicators and weights matrix.
+* `C` stands for loadings matrix
+* `B` stands for structural-coefficients matrix
+* `Gamma` stands for the construct scores (i.e., factor scores and composite scores), as computed from the matrix multiplication of the indicators (`Z`) and weights (`W`) matrix.
 
 ### `prepare_for_ALS()`
 
@@ -38,7 +38,7 @@ _gsca_inione()_`"]
     Exit[(Exit)]
     init --> init2 --> Exit
 ```
-* **DU** corresponds to the uniqueness terms. (U is capitalized because lower-case `u` corresponds to SVD output and not the error/uniqueness terms we are interested in.)  
+* `DU` corresponds to the uniqueness terms. (`U` is capitalised because lower-case `u` corresponds to SVD output and not the error/uniqueness terms we are interested in.)  
 
 ### Alternating Least Squares Algorithm
 
@@ -65,9 +65,9 @@ _update_C_B_D()_`"]
     ChangeEps -- FALSE ----> Exit
 ```
 
-* **c** is a vector of **C** and is the loadings of each construct variable onto its indicators
-* **D** is the matrix of error terms associated with each latent variable onto its indicators (Technically `Du` is.)
-* **V** includes `s`, which includes `Du` (meaning, `DU`)
+* `c` is a vector of `C` and is the loadings of each construct variable onto its indicators
+* `D` is the matrix of error terms associated with each latent variable onto its indicators (Technically `Du` is.)
+* `V` includes `s`, which includes `Du` (meaning, `DU`)
 
 
 # Comparisons with Other Implementations
