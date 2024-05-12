@@ -22,7 +22,7 @@ _flip_signs_ind_domi()_`"]
 ```
 * **C** stands for loadings matrix
 * **B** stands for structural-coefficients matrix
-* **Gamma** stands for ???
+* **Gamma** stands for the construct scores (i.e., factor scores and composite scores), as computed from the matrix multiplication of the indicators and weights matrix.
 
 ### `prepare_for_ALS()`
 
