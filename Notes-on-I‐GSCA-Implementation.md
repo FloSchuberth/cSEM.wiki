@@ -80,6 +80,10 @@ _update_C_B_D()_`"]
 
 ### Confirmed
 
+## Development Cycle
+
+To ensure correctness, `test-igsca.R` can be continuously sourced in-order to ensure that any modifications have not made `cSEM::igsca()` diverge markedly from the other implementations. 
+
 # Comparisons with Other Implementations
 
 The implementation of IGSCA in cSEM was compared against GSCAPro Version 1.2.1 and a Matlab version kindly sent by Dr. Heungsun Hwang. 
