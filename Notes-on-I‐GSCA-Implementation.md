@@ -96,11 +96,11 @@ The `.RData` for comparing between GSCAPro and `csem::igsca()` are found in `tes
 
 `igsca_sim_test.m` is a modified version of the original `igsca_sim.m` sent by Dr. Hwang. The modifications were made to facilitate the repeated execution of the exemplary model.
 
-The `.csv` files for the input to igsca_sim.m are stored in `tests/comparisons/igsca_translation/matlab_in`.
+The `.csv` files for the input to igsca_sim.m are stored in `tests/comparisons/igsca_translation/matlab_in`. The `.csv` files were generated from `write_for_matlab()`. 
 
-The output of `igsca_sim.m` was transformed into a table of results (probably-THIS NEEDS TO BE DOUBLE CHECKED) through `cSEM::get_lavaan_table_igsca_matrix()`
+The results of `igsca_sim_test.m` can be read into `R` using `R.matlab::readMat("FILEDIRECTORY/FILENAME.MAT")`. Then, the individual matrices can be converted into a summary table for test comparison using `cSEM::get_lavaan_table_igsca_matrix()`. This summary table was converted into a `.RData` file called `igsca_matlab.RData`.
 
-The `.RData` for comparing between GSCAPro and `csem::igsca()` are found in `tests/data/igsca_matlab.RData/`
+The `.RData` for comparing between Matlab and `cSEM::igsca()` are found in `tests/data/igsca_matlab.RData/`
 
 ## Terminological Differences
 
