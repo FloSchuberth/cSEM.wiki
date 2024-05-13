@@ -80,7 +80,7 @@ _update_C_B_D()_`"]
 
 ### Confirmed
 
-* Indicators can only correspond to either a composite or a common factor variable, but not both.
+* Indicators can only correspond to either a composite or a common factor variable, but not both. One reason why is because of how `extract_parseModel()` currently works.
 
 ## Development Cycle
 
