@@ -80,6 +80,8 @@ _update_C_B_D()_`"]
 
 ### Confirmed
 
+* Indicators can only correspond to either a composite or a common factor variable, but not both.
+
 ## Development Cycle
 
 To ensure correctness, `test-igsca.R` can be continuously sourced in-order to ensure that any modifications have not made `cSEM::igsca()` diverge markedly from the other implementations. 
