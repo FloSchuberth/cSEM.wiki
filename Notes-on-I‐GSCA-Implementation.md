@@ -100,7 +100,7 @@ The `.RData` for comparing between GSCAPro and `csem::igsca()` are found in `tes
 
 ## Matlab: `igsca_sim_test.m`
 
-`igsca_sim_test.m` is a modified version of the original `igsca_sim.m` sent by Dr. Hwang. The modifications were made to facilitate the repeated execution of the exemplary model.
+`igsca_sim_test.m` is a modified version of the original `igsca_sim.m` sent by Dr. Hwang. The modifications were made to facilitate the repeated execution of the exemplary model. `ceps` was also changed to 0.0001 to better align with GSCAPro.
 
 The `.csv` files for the input to igsca_sim.m are stored in `tests/comparisons/igsca_translation/matlab_in`. The `.csv` files were generated from `write_for_matlab()`. 
 
