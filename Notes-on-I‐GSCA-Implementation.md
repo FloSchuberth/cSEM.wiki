@@ -49,20 +49,25 @@ _gsca_inione()_`"]
 flowchart TD
 
     ChangeEps["`Evaluate if both are true:
-(1) The sum of the absolute changes in the parameter estimates since the last iterations is more than _ceps_
+(1) The sum of the absolute changes in a sub-set of the parameter estimates since the last iterations is more than _ceps_
 (2) If the number of elapsed iterations is less than or equal to _itmax_`"]
     pseudoWeights["`Create pseudo-weights **X** and **WW** using 
-_update_X_weights()_`"]
-    ConstructUpdate["`Using a _for_ loop that iterates through each construct variable use:
-(A) update_composite_LV() to update **W**, **Gamma** and **V** using **X**
-(B) update_factor_LV() to update **W**, **Gamma** and **V** using **WW**
-`"] 
+_update_X_WW_pseudo_weights()_`"]
+    ConstructUpdate(("`Use a _for_ loop that iterates through each construct variable and updates their associated **W**, **Gamma** and **V**`"))
+    UpdateComposite(("`Update using **X** and
+_update_composite()_`"))
+UpdateCommonFactor(("`Update using **WW** and
+_update_common_factor()_`"))
     LoadingsFactors["`Update **C**, **B**, **D**, **uniqueD**, list of parameter estimates and **U** using
-_update_C_B_D()_`"]
+_update_C_B_D_U()_`"]
     Exit[(Exit)]
 
-
+    subgraph while-loop
     Start --> ChangeEps -->|TRUE|pseudoWeights --> ConstructUpdate --> LoadingsFactors --> ChangeEps
+    subgraph for-loop
+       ConstructUpdate -.->|Factor|UpdateCommonFactor -.-> ConstructUpdate-.->|Composite|UpdateComposite -.->ConstructUpdate 
+    end
+end
     ChangeEps -- FALSE ----> Exit
 ```
 
