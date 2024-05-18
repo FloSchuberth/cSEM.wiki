@@ -135,7 +135,7 @@ _calculateCompositeVCV()_`"]
 _calculateConstructVCV()_`"]
     N["`Estimate structural coefficients using
 _estimatePath()_`"]
-    Exit[(return(out))]
+    Exit[("`return(out)`")]
 
 A --> B --> C --> D --> E --> F --> G --> H --> I --> J --> K --> L --> M --> N --> Exit
 ```
