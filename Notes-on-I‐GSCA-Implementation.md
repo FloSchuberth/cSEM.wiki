@@ -91,6 +91,49 @@ end
 
 To ensure correctness, `test-igsca.R` can be continuously sourced in-order to ensure that any modifications have not made `cSEM::igsca()` diverge markedly from the other implementations. 
 
+### Integration with `library(cSEM)`
+
+When doing regular `GSCA`, the dis-attenuation of weights is set to `FALSE`.
+
+#### `csem()`
+
+```mermaid
+flowchart TD
+    A["`Begin using _cSEM::csem()_ in *00_csem.R*`"]
+    B["`Loads arguments using _match.arg()_ and _handleArgs()_ to *args* object`"]
+    C["`Error and argument checking`"]
+    D["`Parses model using _parseModel()_ to *model_original* object`"]
+    E["`Model modification if second-order constructs are detected`"]
+    F["`Case selection and model-fitting via 
+_out<-do.call(foreman, args_needed)_`"]
+    G["`Output class selection for post-result method handling.`"]
+    H["`Optional Resampling using 
+_resamplecSEMResults()_`"]
+A --> B --> C --> D --> E --> F --> G --> H
+```
+
+#### `foreman()`
+
+Regarding `foreman()` in `00_foreman.R`
+
+```mermaid
+flowchart TD
+    A["`Begin using _cSEM:::foreman()_ in *00_foreman.R*`"]
+    B["`Stores _parseModel()_ in *csem_model*`"]
+    C["`Stores _processData()_ in *X_cleaned*`"]
+    D["`Computes empirical correlation/covariance matrix using _calculateIndicatorCor()_ in *Cor*`"]
+    E["`Standardizes data of *X_cleaned* to *X* using _scale(data.matrix(X_cleaned))_`"]
+    F{{"`Select between different ways of calculating weights and use estimator-functions in *estimators_weights.R* and *helper_estimators_weights.R* and stores in *W*`"}}
+    G["`Sets dominant indicators using _setDominantIndicator()_ to *W$W*`"]
+    H["`Compute reliabilities using _calculateReliabilities()_ and stores in *LambdaQ2W*`"]
+    I["``"]
+I["``"]
+I["``"]
+I["``"]
+
+A --> B --> C --> D --> E --> F --> G --> H
+```
+
 # Comparisons with Other Implementations
 
 The implementation of IGSCA in cSEM was compared against GSCAPro Version 1.2.1 and a Matlab version kindly sent by Dr. Heungsun Hwang. 
