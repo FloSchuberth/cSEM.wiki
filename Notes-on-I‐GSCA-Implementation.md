@@ -116,8 +116,11 @@ A --> B --> C --> D --> E --> F --> G --> H
 
 Regarding `foreman()` in `00_foreman.R`
 
+**The following graph needs work, but ATM I just needed something I could see without scrolling**
+
 ```mermaid
 flowchart TD
+
     A["`Begin using _cSEM:::foreman()_ in *00_foreman.R*`"]
     B["`Stores _parseModel()_ in *csem_model*`"]
     C["`Stores _processData()_ in *X_cleaned*`"]
@@ -136,8 +139,21 @@ _calculateConstructVCV()_`"]
     N["`Estimate structural coefficients using
 _estimatePath()_`"]
     Exit[("`return(out)`")]
+    
+    subgraph subgraph1
+        direction LR       
+        A --> B --> C --> D
+    end
+    subgraph subgraph2
+        direction TB
+        subgraph1 --> E
+    end
+    subgraph subgraph3
+        direction RL
+        subgraph2 --> F --> G
+    end
 
-A --> B --> C --> D --> E --> F --> G --> H --> I --> J --> K --> L --> M --> N --> Exit
+subgraph3 --> H --> I --> J --> K --> L --> M --> N --> Exit
 ```
 
 # Comparisons with Other Implementations
