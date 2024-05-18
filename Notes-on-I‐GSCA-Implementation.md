@@ -126,12 +126,17 @@ flowchart TD
     F{{"`Select between different ways of calculating weights and use estimator-functions in *estimators_weights.R* and *helper_estimators_weights.R* and stores in *W*`"}}
     G["`Sets dominant indicators using _setDominantIndicator()_ to *W$W*`"]
     H["`Compute reliabilities using _calculateReliabilities()_ and stores in *LambdaQ2W*`"]
-    I["``"]
-I["``"]
-I["``"]
-I["``"]
+    I["`Dis-attenuation argument modification`"]
+    J["`Compute Theta`"]
+    K["`Compute H, the construct scores`"]
+    L["`Compute C the proxy-covariance matrix using
+_calculateCompositeVCV()_`"]
+    M["`Compute P the construct correlation matrix using 
+_calculateConstructVCV()_`"]
+    N["`Estimate structural coefficients using
+_estimatePath()_`"]
 
-A --> B --> C --> D --> E --> F --> G --> H
+A --> B --> C --> D --> E --> F --> G --> H --> I --> J --> K --> L --> M --> N
 ```
 
 # Comparisons with Other Implementations
