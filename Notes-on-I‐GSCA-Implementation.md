@@ -128,7 +128,7 @@ flowchart TD
     E["`Standardizes data of *X_cleaned* to *X* using _scale(data.matrix(X_cleaned))_`"]
     F{{"`Select between different ways of calculating weights and use estimator-functions in *estimators_weights.R* and *helper_estimators_weights.R* and stores in *W*`"}}
     G["`Sets dominant indicators using _setDominantIndicator()_ to *W$W*`"]
-    H["`Compute reliabilities using _calculateReliabilities()_ and stores in *LambdaQ2W*`"]
+    H["`Compute reliabilities using _calculateReliabilities()_ from *helper_foreman.R* and stores in *LambdaQ2W*`"]
     I["`Dis-attenuation argument modification`"]
     J["`Compute Theta`"]
     K["`Compute H, the construct scores`"]
