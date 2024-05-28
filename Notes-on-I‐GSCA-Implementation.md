@@ -185,6 +185,8 @@ The code for interacting with GSCAPro results can be found in `get_lavaan_Table_
 
 To better align with GSCAPro, `ceps` was also changed to 0.0001 in both `igsca_sim_test.m` and in `csem` using the `.tolerance` csem argument during testing for equivalence. 
 
+`cSEM::csem()` can better match the Matlab version through the `.conv_criterion` argument in `cSEM::csem(, .conv_criterion = )`. After each iteration of ALS, the original Matlab version checks for the average change in a sub-set of the estimated parameters (`.conv_criterion = "mean_diff_absolute"`).  whereas here we check for the sum of the change in a sub-set of the estimated parameters (`.conv_criterion = "sum_diff_absolute"`).
+
 The `.csv` files for the input to igsca_sim.m are stored in `tests/comparisons/igsca_translation/matlab_in`. The `.csv` files were generated from `write_for_matlab()` in `write_for_matlab.R`. 
 
 The results of `igsca_sim_test.m` can be read into `R` using `R.matlab::readMat("FILEDIRECTORY/FILENAME.MAT")`. Then, the individual matrices can be converted into a summary table for test comparison using `cSEM::get_lavaan_table_igsca_matrix()`. This summary table was converted into a `.RData` file called `igsca_matlab.RData`. The code for this procedure can be found in `Matlab_out2R.R`
