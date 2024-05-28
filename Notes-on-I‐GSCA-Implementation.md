@@ -9,7 +9,7 @@ At a high level and omitting both (1) some mathematical details and (2) accessor
 ```mermaid
 flowchart TD
     A["`Initialize algorithm using 
-_cSEM::csem(..., .approach\_weights = "IGSCA")_`"]
+_cSEM::csem(..., .approach_weights = 'IGSCA')_`"]
     B["`IGSCA core commences in 
 _calculateWeightsIGSCA()_`"]
     C["`Initial estimates for IGSCA and ALS are found using
