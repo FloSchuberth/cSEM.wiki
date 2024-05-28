@@ -4,19 +4,21 @@ These are developer notes on how I-GSCA is implemented in the cSEM notes. It is 
 
 ## Flow Chart
 
-At a high level and omitting both (1) some mathematical details and (2) accessory steps to prepare data for computation:
+At a high level and omitting both (1) some mathematical details and (2) accessory steps to prepare data for computation, the core of the algorithm is stored between `helper_igsca.R` and `estimator_weights.R`.
 
 ```mermaid
 flowchart TD
-    A["`Prepare data using 
-_cSEM::extract_parseModel()_`"]
-    B["`Run igsca using 
-_cSEM::igsca()_`"]
-    C["`Prepare for ALS algorithm using 
-_prepare_for_ALS()_`"] 
+    A["`Initialize algorithm using 
+_cSEM::csem(..., .approach_weights = "IGSCA")_`"]
+    B["`IGSCA core commences in 
+_calculateWeightsIGSCA()_`"]
+    C["`Initial estimates for IGSCA and ALS are found using
+_initializeAlsEstimates()_, 
+which internally calls
+_initializeIgscaEstimates()_`"] 
     D["`Alternating Least Squares Algorithm`"] 
     E["`Flip the signs of the **C**, **B** and **Gamma** using 
-_flip_signs_ind_domi()_`"]
+_flipGammaCBDSigns()_`"]
     Exit[(Exit)]
     A --> B --> C --> D --> E --> Exit
 ```
@@ -24,12 +26,12 @@ _flip_signs_ind_domi()_`"]
 * `B` stands for structural-coefficients matrix
 * `Gamma` stands for the construct scores (i.e., factor scores and composite scores), as computed from the matrix multiplication of the indicators (`Z`) and weights (`W`) matrix.
 
-### `prepare_for_ALS()`
+### `initializeAlsEstimates()`
 
 ```mermaid
 flowchart TD
     init["`Provides initial estimates of W, C and B using **GSCA** as implemented in
-_gsca_inione()_`"]
+_initializeIgscaEstimates()_`"]
     init2["`Initialize:
 (1) **V**
 (2) **Z** as standardized indicators matrix
@@ -52,14 +54,14 @@ flowchart TD
 (1) The sum of the absolute changes in a sub-set of the parameter estimates since the last iterations is more than _ceps_
 (2) If the number of elapsed iterations is less than or equal to _itmax_`"]
     pseudoWeights["`Create pseudo-weights **X** and **WW** using 
-_update_X_WW_pseudo_weights()_`"]
+_updateXAndWW()_`"]
     ConstructUpdate(("`Use a _for_ loop that iterates through each construct variable and updates their associated **W**, **Gamma** and **V**`"))
     UpdateComposite(("`Update using **X** and
-_update_composite()_`"))
+_updateCompositeTheta()_`"))
 UpdateCommonFactor(("`Update using **WW** and
-_update_common_factor()_`"))
+_updateCommonFactorTheta()_`"))
     LoadingsFactors["`Update **C**, **B**, **D**, **uniqueD**, list of parameter estimates and **U** using
-_update_C_B_D_U()_`"]
+_updateCBDU()_`"]
     Exit[(Exit)]
 
     subgraph while-loop
@@ -86,7 +88,7 @@ end
 
 ### Confirmed
 
-* .instruments does not do anything
+* `.instruments` does not do anything
 * Computation of reliability is incorrect
 * R^2 is not correctly computed
 * Indicators can only correspond to either a composite or a common factor variable, but not both. One reason why is because of how `extract_parseModel()` currently works.
@@ -175,13 +177,17 @@ These `.csv` files were formatted for comparison using `cSEM::get_lavaan_table_i
 
 The `.RData` for comparing between GSCAPro and `csem::igsca()` are found in `tests/data/igsca_gscapro.RData/`
 
+The code for interacting with GSCAPro results can be found in `get_lavaan_Table_igsca_gscapro.R` and `parse_GSCAPro_FullResults.R`
+
 ## Matlab: `igsca_sim_test.m`
 
-`igsca_sim_test.m` is a modified version of the original `igsca_sim.m` sent by Dr. Hwang. The modifications were made to facilitate the repeated execution of the exemplary model. `ceps` was also changed to 0.0001 to better align with GSCAPro.
+`igsca_sim_test.m` is a modified version of the original `igsca_sim.m` sent by Dr. Hwang. The modifications were made to facilitate the repeated execution of the exemplary model. 
 
-The `.csv` files for the input to igsca_sim.m are stored in `tests/comparisons/igsca_translation/matlab_in`. The `.csv` files were generated from `write_for_matlab()`. 
+To better align with GSCAPro, `ceps` was also changed to 0.0001 in both `igsca_sim_test.m` and in `csem` using the `.tolerance` csem argument during testing for equivalence. 
 
-The results of `igsca_sim_test.m` can be read into `R` using `R.matlab::readMat("FILEDIRECTORY/FILENAME.MAT")`. Then, the individual matrices can be converted into a summary table for test comparison using `cSEM::get_lavaan_table_igsca_matrix()`. This summary table was converted into a `.RData` file called `igsca_matlab.RData`.
+The `.csv` files for the input to igsca_sim.m are stored in `tests/comparisons/igsca_translation/matlab_in`. The `.csv` files were generated from `write_for_matlab()` in `write_for_matlab.R`. 
+
+The results of `igsca_sim_test.m` can be read into `R` using `R.matlab::readMat("FILEDIRECTORY/FILENAME.MAT")`. Then, the individual matrices can be converted into a summary table for test comparison using `cSEM::get_lavaan_table_igsca_matrix()`. This summary table was converted into a `.RData` file called `igsca_matlab.RData`. The code for this procedure can be found in `Matlab_out2R.R`
 
 The `.RData` for comparing between Matlab and `cSEM::igsca()` are found in `tests/data/igsca_matlab.RData/`
 
