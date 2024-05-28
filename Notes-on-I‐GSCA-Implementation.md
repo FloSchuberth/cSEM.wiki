@@ -91,6 +91,7 @@ end
 * R^2 is not correctly computed
 * Indicators can only correspond to either a composite or a common factor variable, but not both. One reason why is because of how `extract_parseModel()` currently works.
 * Although the R implementation of IGSCA contained is computationally equivalent (testthat::expect_equivalent) to the Matlab version, it is currently not equivalent to the GSCAPro output.
+* .GSCA_modes is currently a largely non-functional place holder argument
 
 
 ## Development Cycle
