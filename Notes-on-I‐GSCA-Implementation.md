@@ -81,11 +81,17 @@ end
 
 * Unable to have cross-loadings between one indicator and multiple construct variables
 * Construct variables and indicators cannot be regressed onto each other in the structural model (outside of the measurement model)
-
+* Higher-order constructs cannot be modelled
+* Only nomological composites are supported, not canonical. 
 
 ### Confirmed
 
+* .instruments does not do anything
+* Computation of reliability is incorrect
+* R^2 is not correctly computed
 * Indicators can only correspond to either a composite or a common factor variable, but not both. One reason why is because of how `extract_parseModel()` currently works.
+* Although the R implementation of IGSCA contained is computationally equivalent (testthat::expect_equivalent) to the Matlab version, it is currently not equivalent to the GSCAPro output.
+
 
 ## Development Cycle
 
