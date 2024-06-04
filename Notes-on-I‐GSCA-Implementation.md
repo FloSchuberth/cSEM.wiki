@@ -95,6 +95,7 @@ end
 * Although the R implementation of IGSCA contained is computationally equivalent (testthat::expect_equivalent) to the Matlab version, it is currently not equivalent to the GSCAPro output.
 * .GSCA_modes is currently a largely non-functional place holder argument
 * The current IGSCA fitting algorithm in Matlab and R runs deterministically, whereas GSCAPro permits random initial weight estimates in the user-facing settings. It may be the case that numerical differences between GSCAPro versus Matlab & R, are due to what random starting values are used.
+* ~ .0025- .0026 numerical difference between current R and Matlab versions due to side-stepping Kronecker product by using correlation matrix, in-favor of speed. This trade-off is not done just for speed because both R and Matlab versions use matrix-inversions/pseudo-inverses, which are numerically unstable. Future development versions will investigate the wholesale by-passing of both Kronecker products and matrix inversions for both accuracy and speed.
 
 ## Development Cycle
 
