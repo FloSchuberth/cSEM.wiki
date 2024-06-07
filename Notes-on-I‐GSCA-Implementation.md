@@ -85,6 +85,7 @@ end
 * Construct variables and indicators cannot be regressed onto each other in the structural model (outside of the measurement model)
 * Higher-order constructs cannot be modelled
 * Only nomological composites are supported, not canonical. 
+* When the number of cases is less than the number of indicators, it's not clear whether the current algorithm is correct. [Follow this for more details](https://github.com/FloSchuberth/cSEM/issues/533)
 
 ### Confirmed
 
