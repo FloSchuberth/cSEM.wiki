@@ -158,3 +158,9 @@ internal functions) are centrally collected in the file
     arguments according to their importance (i.e. `.data` and `.model`
     always come first). if there is one otherwise use alphabetical
     order.
+
+## General Resources
+
+1. [Tidymodels Guide](https://tidymodels.github.io/model-implementation-principles/index.html)
+2. [Writing R-Extensions](https://cran.r-project.org/doc/manuals/R-exts.html)
+3. [rOpenSci dev Guide](https://devguide.ropensci.org/)
