@@ -159,8 +159,9 @@ internal functions) are centrally collected in the file
     always come first). if there is one otherwise use alphabetical
     order.
 
-## General Resources
+## Additional Resources
 
 1. [Tidymodels Guide](https://tidymodels.github.io/model-implementation-principles/index.html)
 2. [Writing R-Extensions](https://cran.r-project.org/doc/manuals/R-exts.html)
 3. [rOpenSci dev Guide](https://devguide.ropensci.org/)
+4. [rOpenSci Standards](https://stats-devguide.ropensci.org/standards.html)
